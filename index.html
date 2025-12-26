@@ -1,12 +1,32 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
-    <meta charset="utf-8">
+    <meta charset="utf-8" />
+    <title>Redirecting…</title>
+
+    <!-- Immediate redirect with full path, query, and hash preserved -->
     <script>
-        location.replace(
-          'https://ohmyscript.com' + location.pathname
-        );
+      (function () {
+        var target =
+          "https://ohmyscript.com" +
+          window.location.pathname +
+          window.location.search +
+          window.location.hash;
+
+        window.location.replace(target);
+      })();
     </script>
+
+    <!-- Fallback for very old / JS-disabled browsers -->
+    <noscript>
+      <meta
+        http-equiv="refresh"
+        content="0; url=https://ohmyscript.com/"
+      />
+    </noscript>
   </head>
-  <body></body>
+
+  <body>
+    Redirecting to <a href="https://ohmyscript.com">ohmyscript.com</a>…
+  </body>
 </html>
